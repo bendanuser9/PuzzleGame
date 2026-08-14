@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PuzzleSetup : MonoBehaviour
 {
-
+    [SerializeField] private GameObject piecePrefab;
     int rows = 4;
     int columns = 6;
     float pieceSize = 1.5f;
@@ -34,14 +34,15 @@ public class PuzzleSetup : MonoBehaviour
         {
             Debug.Log("That's a tall puzzle!");
         }
-        for (int i = 0; i < rows; i++)
-        {
-            Debug.Log($"Rows: {i}");
-        }
+
         for (int row = 0; row < rows; row++)
         {
             for (int col = 0; col < columns; col++)
             {
+                float x = col * pieceSize;
+                float y = row * pieceSize;
+                Vector3 position = new Vector3(x, y, 0f);
+                Instantiate(piecePrefab, position, Quaternion.identity);
                 Debug.Log($"Pieces at row {row}, column {col}");
             }
         }
