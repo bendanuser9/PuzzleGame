@@ -43,6 +43,8 @@ public class PuzzleSetup : MonoBehaviour
                 float y = row * pieceSize;
                 Vector3 position = new Vector3(x, y, 0f);
                 Instantiate(piecePrefab, position, Quaternion.identity);
+                PuzzlePiece piece = new PuzzlePiece(row, col);
+                Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
                 Debug.Log($"Pieces at row {row}, column {col}");
             }
         }
