@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class PuzzleSetup : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class PuzzleSetup : MonoBehaviour
     int columns = 6;
     float pieceSize = 1.5f;
     string puzzleName = "The Puzzle Game";
+    private List<PuzzlePiece> pieces = new List<PuzzlePiece>();
 
 
     void Start()
@@ -44,9 +46,15 @@ public class PuzzleSetup : MonoBehaviour
                 Vector3 position = new Vector3(x, y, 0f);
                 Instantiate(piecePrefab, position, Quaternion.identity);
                 PuzzlePiece piece = new PuzzlePiece(row, col);
+                pieces.Add(piece);
                 Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
                 Debug.Log($"Pieces at row {row}, column {col}");
             }
+        }
+        Debug.Log($"Pieces in the list: {pieces.Count}");
+        foreach (PuzzlePiece p in pieces)
+        {
+            Debug.Log($"Pieces row {p.row}, col {p.col}, placed: {p.isPlaced}");
         }
     }
 }
