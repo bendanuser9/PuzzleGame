@@ -14,7 +14,7 @@ public class PuzzleSetup : MonoBehaviour
 
     void Start()
     {
-        PrintPuzzleInfo("Puzzle Setup");
+        BuildPuzzle("Puzzle Setup");
         Debug.Log($"Checked again: {GetTotalPieces()} pieces");
     }
 
@@ -23,11 +23,9 @@ public class PuzzleSetup : MonoBehaviour
         return rows * columns;
     }
 
-    private void PrintPuzzleInfo(string header)
+    private void BuildPuzzle(string header)
     {
-        Debug.Log(header);
-        Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns} | size {pieceSize}");
-        Debug.Log($"That's {rows * columns} pieces total.");
+
 
         if (puzzleImage.height > puzzleImage.width)
         {
@@ -39,6 +37,11 @@ public class PuzzleSetup : MonoBehaviour
             rows = 4;
             columns = 6;
         }
+        Debug.Log(header);
+        Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns} | size {pieceSize}");
+        Debug.Log($"That's {rows * columns} pieces total.");
+
+
         
         int pieceWidth = puzzleImage.width / columns;
         int pieceHeight = puzzleImage.height / rows;
