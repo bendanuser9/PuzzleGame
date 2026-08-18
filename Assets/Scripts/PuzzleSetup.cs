@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public class PuzzleSetup : MonoBehaviour
 {
     [SerializeField] private GameObject piecePrefab;
+    [SerializeField] private Texture2D puzzleImage;
     int rows = 4;
     int columns = 6;
     float pieceSize = 1.5f;
@@ -36,6 +37,13 @@ public class PuzzleSetup : MonoBehaviour
         {
             Debug.Log("That's a tall puzzle!");
         }
+        Sprite fullImage = Sprite.Create(
+            puzzleImage,
+            new Rect(0, 0, puzzleImage.width, puzzleImage.height),
+            new Vector2(0.5f, 0.5f),
+            puzzleImage.width
+
+        );
 
         for (int row = 0; row < rows; row++)
         {
@@ -44,7 +52,8 @@ public class PuzzleSetup : MonoBehaviour
                 float x = col * pieceSize;
                 float y = row * pieceSize;
                 Vector3 position = new Vector3(x, y, 0f);
-                Instantiate(piecePrefab, position, Quaternion.identity);
+                GameObject pieceObject = Instantiate(piecePrefab, position, Quaternion.identity);
+                pieceObject.GetComponent<SpriteRenderer>().sprite = fullImage;
                 PuzzlePiece piece = new PuzzlePiece(row, col);
                 pieces.Add(piece);
                 Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
