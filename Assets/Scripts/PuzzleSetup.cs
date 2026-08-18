@@ -29,6 +29,21 @@ public class PuzzleSetup : MonoBehaviour
         Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns} | size {pieceSize}");
         Debug.Log($"That's {rows * columns} pieces total.");
 
+        if (puzzleImage.height > puzzleImage.width)
+        {
+            rows = 6;
+            columns = 4;
+        }
+        else
+        {
+            rows = 4;
+            columns = 6;
+        }
+        
+        int pieceWidth = puzzleImage.width / columns;
+        int pieceHeight = puzzleImage.height / rows;
+        Debug.Log($"Each piece is {pieceWidth} x {pieceHeight} pixels");
+
         if (columns > rows)
         {
             Debug.Log("That's a wide puzzle!");
@@ -37,13 +52,7 @@ public class PuzzleSetup : MonoBehaviour
         {
             Debug.Log("That's a tall puzzle!");
         }
-        Sprite fullImage = Sprite.Create(
-            puzzleImage,
-            new Rect(0, 0, puzzleImage.width, puzzleImage.height),
-            new Vector2(0.5f, 0.5f),
-            puzzleImage.width
 
-        );
 
         for (int row = 0; row < rows; row++)
         {
@@ -53,7 +62,15 @@ public class PuzzleSetup : MonoBehaviour
                 float y = row * pieceSize;
                 Vector3 position = new Vector3(x, y, 0f);
                 GameObject pieceObject = Instantiate(piecePrefab, position, Quaternion.identity);
-                pieceObject.GetComponent<SpriteRenderer>().sprite = fullImage;
+                
+                Sprite pieceSprite = Sprite.Create(
+                puzzleImage,
+                new Rect(col * pieceWidth, row * pieceHeight, pieceWidth, pieceHeight),
+                new Vector2(0.5f, 0.5f),
+                pieceWidth
+
+        );
+                pieceObject.GetComponent<SpriteRenderer>().sprite = pieceSprite;
                 PuzzlePiece piece = new PuzzlePiece(row, col);
                 pieces.Add(piece);
                 Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
