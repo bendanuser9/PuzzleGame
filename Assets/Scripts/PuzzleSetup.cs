@@ -76,6 +76,7 @@ public class PuzzleSetup : MonoBehaviour
                 pieceObject.GetComponent<SpriteRenderer>().sprite = pieceSprite;
                 PuzzlePiece piece = new PuzzlePiece(row, col);
                 pieces.Add(piece);
+                pieceObject.GetComponent<PieceInput>().piece = piece;
                 Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
                 Debug.Log($"Pieces at row {row}, column {col}");
             }
