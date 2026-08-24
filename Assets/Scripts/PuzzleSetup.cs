@@ -74,6 +74,7 @@ public class PuzzleSetup : MonoBehaviour
 
         );
                 pieceObject.GetComponent<SpriteRenderer>().sprite = pieceSprite;
+                pieceObject.GetComponent<BoxCollider2D>().size = pieceSprite.bounds.size;
                 PuzzlePiece piece = new PuzzlePiece(row, col);
                 pieces.Add(piece);
                 pieceObject.GetComponent<PieceInput>().piece = piece;

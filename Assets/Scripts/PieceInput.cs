@@ -4,9 +4,23 @@ public class PieceInput : MonoBehaviour
 {
     
     public PuzzlePiece piece;
+    private Vector3 grabOffset;
+
     void OnMouseDown()
     {
-
+        grabOffset = transform.position - MouseWorldPosition();
         Debug.Log($"Clicked row{piece.row}, col {piece.col}");
+
     }
-}
+    void OnMouseDrag()
+    {
+        transform.position = MouseWorldPosition() + grabOffset;
+    }
+    
+    private Vector3 MouseWorldPosition()
+    {
+        Vector3 mouseWorld = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        return new Vector3(mouseWorld.x, mouseWorld.y, transform.position.z);
+    }
+
+} 
