@@ -5,6 +5,7 @@ public class PieceInput : MonoBehaviour
     
     public PuzzlePiece piece;
     public Vector3 homePosition;
+    [SerializeField] private float snapDistance = 0.5f;
     private Vector3 grabOffset;
     private static int topSortingOrder = 0;
     void OnMouseDown()
@@ -19,6 +20,17 @@ public class PieceInput : MonoBehaviour
     void OnMouseDrag()
     {
         transform.position = MouseWorldPosition() + grabOffset;
+    }
+
+    void OnMouseUp()
+    {
+        float distance = Vector3.Distance(transform.position, homePosition);
+        if(distance < snapDistance)
+        {
+            transform.position = homePosition;
+            piece.isPlaced = true;
+            Debug.Log($"Snapped row {piece.row}, col {piece.col}");
+        }
     }
     
     private Vector3 MouseWorldPosition()

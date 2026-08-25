@@ -147,3 +147,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45475afe98ed40e4ead61af0d4fe804a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  homePosition: {x: 0, y: 0, z: 0}
+  snapDistance: 0.3
