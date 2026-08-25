@@ -5,9 +5,12 @@ public class PieceInput : MonoBehaviour
     
     public PuzzlePiece piece;
     private Vector3 grabOffset;
-
+    private static int topSortingOrder = 0;
     void OnMouseDown()
     {
+
+        topSortingOrder++;
+        GetComponent<SpriteRenderer>().sortingOrder = topSortingOrder;
         grabOffset = transform.position - MouseWorldPosition();
         Debug.Log($"Clicked row{piece.row}, col {piece.col}");
 
