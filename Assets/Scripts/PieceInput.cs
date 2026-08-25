@@ -5,6 +5,7 @@ public class PieceInput : MonoBehaviour
     
     public PuzzlePiece piece;
     public Vector3 homePosition;
+    public PuzzleSetup setup;
     [SerializeField] private float snapDistance = 0.5f;
     private Vector3 grabOffset;
     private static int topSortingOrder = 0;
@@ -32,6 +33,11 @@ public class PieceInput : MonoBehaviour
             GetComponent<BoxCollider2D>().enabled = false;
             GetComponent<SpriteRenderer>().sortingOrder = 0;
             Debug.Log($"Snapped row {piece.row}, col {piece.col}");
+
+            if (setup.IsPuzzleComplete())
+            {
+                Debug.Log("Puzzle Complete");
+            }
         }
     }
     
