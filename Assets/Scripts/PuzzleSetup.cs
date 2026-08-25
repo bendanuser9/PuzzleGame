@@ -78,6 +78,8 @@ public class PuzzleSetup : MonoBehaviour
                 PuzzlePiece piece = new PuzzlePiece(row, col);
                 pieces.Add(piece);
                 pieceObject.GetComponent<PieceInput>().piece = piece;
+                pieceObject.GetComponent<PieceInput>().homePosition = position;
+                pieceObject.transform.position = new Vector3(Random.Range(-2f, 6.5f), Random.Range(-0.5f, 8f), 0f);
                 Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
                 Debug.Log($"Pieces at row {row}, column {col}");
             }

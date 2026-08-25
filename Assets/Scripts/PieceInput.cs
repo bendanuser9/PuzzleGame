@@ -4,6 +4,7 @@ public class PieceInput : MonoBehaviour
 {
     
     public PuzzlePiece piece;
+    public Vector3 homePosition;
     private Vector3 grabOffset;
     private static int topSortingOrder = 0;
     void OnMouseDown()
