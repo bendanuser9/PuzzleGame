@@ -5,6 +5,7 @@ public class PuzzleSetup : MonoBehaviour
 {
     [SerializeField] private GameObject piecePrefab;
     [SerializeField] private Texture2D puzzleImage;
+    [SerializeField] private GameObject winScreen;
     int rows = 4;
     int columns = 6;
     string puzzleName = "The Puzzle Game";
@@ -31,6 +32,11 @@ public class PuzzleSetup : MonoBehaviour
             }
         }
         return true;
+    }
+
+    public void ShowWin()
+    {
+        winScreen.SetActive(true);
     }
 
     private void BuildPuzzle(string header)

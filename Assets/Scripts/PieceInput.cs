@@ -37,6 +37,7 @@ public class PieceInput : MonoBehaviour
             if (setup.IsPuzzleComplete())
             {
                 Debug.Log("Puzzle Complete");
+                setup.ShowWin();
             }
         }
     }
