@@ -29,6 +29,8 @@ public class PieceInput : MonoBehaviour
         {
             transform.position = homePosition;
             piece.isPlaced = true;
+            GetComponent<BoxCollider2D>().enabled = false;
+            GetComponent<SpriteRenderer>().sortingOrder = 0;
             Debug.Log($"Snapped row {piece.row}, col {piece.col}");
         }
     }
