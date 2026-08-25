@@ -7,7 +7,6 @@ public class PuzzleSetup : MonoBehaviour
     [SerializeField] private Texture2D puzzleImage;
     int rows = 4;
     int columns = 6;
-    float pieceSize = 1.5f;
     string puzzleName = "The Puzzle Game";
     private List<PuzzlePiece> pieces = new List<PuzzlePiece>();
 
@@ -38,13 +37,18 @@ public class PuzzleSetup : MonoBehaviour
             columns = 6;
         }
         Debug.Log(header);
-        Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns} | size {pieceSize}");
+        Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns}");
         Debug.Log($"That's {rows * columns} pieces total.");
+
 
 
         
         int pieceWidth = puzzleImage.width / columns;
         int pieceHeight = puzzleImage.height / rows;
+        float pixelsPerUnit = pieceWidth;
+        float pieceWorldWidth = pieceWidth / pixelsPerUnit;
+        float pieceWorldHeight = pieceHeight / pixelsPerUnit;
+        Debug.Log($"Each piece is {pieceWorldWidth} x {pieceWorldHeight} world units");
         Debug.Log($"Each piece is {pieceWidth} x {pieceHeight} pixels");
 
         if (columns > rows)
@@ -61,8 +65,8 @@ public class PuzzleSetup : MonoBehaviour
         {
             for (int col = 0; col < columns; col++)
             {
-                float x = col * pieceSize;
-                float y = row * pieceSize;
+                float x = col * pieceWorldWidth;
+                float y = row * pieceWorldHeight;
                 Vector3 position = new Vector3(x, y, 0f);
                 GameObject pieceObject = Instantiate(piecePrefab, position, Quaternion.identity);
                 
@@ -79,7 +83,7 @@ public class PuzzleSetup : MonoBehaviour
                 pieces.Add(piece);
                 pieceObject.GetComponent<PieceInput>().piece = piece;
                 pieceObject.GetComponent<PieceInput>().homePosition = position;
-                pieceObject.transform.position = new Vector3(Random.Range(-2f, 6.5f), Random.Range(-0.5f, 8f), 0f);
+                pieceObject.transform.position = new Vector3(Random.Range(-3f, 6f), Random.Range(-2.4f, 6.5f), 0f);
                 Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
                 Debug.Log($"Pieces at row {row}, column {col}");
             }
