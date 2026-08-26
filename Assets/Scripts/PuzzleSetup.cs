@@ -39,10 +39,8 @@ public class PuzzleSetup : MonoBehaviour
         winScreen.SetActive(true);
     }
 
-    private void BuildPuzzle(string header)
+    private void ChooseGrid()
     {
-
-
         if (puzzleImage.height > puzzleImage.width)
         {
             rows = 6;
@@ -53,6 +51,12 @@ public class PuzzleSetup : MonoBehaviour
             rows = 4;
             columns = 6;
         }
+    }
+    private void BuildPuzzle(string header)
+    {
+
+
+        ChooseGrid();
         Debug.Log(header);
         Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns}");
         Debug.Log($"That's {rows * columns} pieces total.");
