@@ -37,7 +37,13 @@ sysinfo.txt
 *.apk
 *.aab
 *.unitypackage
+*.unitypackage.meta
 *.app
+
+# Zipped builds sitting in the project root, e.g. Builds.zip.
+# Builds/ is already ignored above, but zipping it creates a file that isn't.
+# Root level only, so a genuine .zip asset under Assets/ is still tracked.
+/*.zip
 
 # Crashlytics
 crashlytics-build.properties
