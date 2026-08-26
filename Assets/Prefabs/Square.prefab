@@ -148,4 +148,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   homePosition: {x: 0, y: 0, z: 0}
-  snapDistance: 0.2
+  setup: {fileID: 0}
+  snapDistance: 0.1
