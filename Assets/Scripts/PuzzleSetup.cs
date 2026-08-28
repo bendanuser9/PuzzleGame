@@ -10,6 +10,10 @@ public class PuzzleSetup : MonoBehaviour
     int columns = 6;
     string puzzleName = "The Puzzle Game";
     private List<PuzzlePiece> pieces = new List<PuzzlePiece>();
+    private int pieceWidth;
+    private int pieceHeight;
+    private float pieceWorldWidth;
+    private float pieceWorldHeight;
 
 
     void Start()
@@ -52,11 +56,23 @@ public class PuzzleSetup : MonoBehaviour
             columns = 6;
         }
     }
+
+    private void MeasurePieces()
+    {
+        pieceWidth = puzzleImage.width / columns;
+        pieceHeight = puzzleImage.height / rows;
+        float pixelsPerUnit = pieceWidth;
+        pieceWorldWidth = pieceWidth / pixelsPerUnit;
+        pieceWorldHeight = pieceHeight / pixelsPerUnit;
+        Debug.Log($"Each piece is {pieceWorldWidth} x {pieceWorldHeight} world units");
+        Debug.Log($"Each piece is {pieceWidth} x {pieceHeight} pixels");
+
+    }
     private void BuildPuzzle(string header)
     {
 
-
         ChooseGrid();
+        MeasurePieces();
         Debug.Log(header);
         Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns}");
         Debug.Log($"That's {rows * columns} pieces total.");
@@ -64,13 +80,6 @@ public class PuzzleSetup : MonoBehaviour
 
 
         
-        int pieceWidth = puzzleImage.width / columns;
-        int pieceHeight = puzzleImage.height / rows;
-        float pixelsPerUnit = pieceWidth;
-        float pieceWorldWidth = pieceWidth / pixelsPerUnit;
-        float pieceWorldHeight = pieceHeight / pixelsPerUnit;
-        Debug.Log($"Each piece is {pieceWorldWidth} x {pieceWorldHeight} world units");
-        Debug.Log($"Each piece is {pieceWidth} x {pieceHeight} pixels");
 
         if (columns > rows)
         {
