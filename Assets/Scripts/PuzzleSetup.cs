@@ -68,6 +68,36 @@ public class PuzzleSetup : MonoBehaviour
         Debug.Log($"Each piece is {pieceWidth} x {pieceHeight} pixels");
 
     }
+    private void CreatePiece(int row, int col)
+    {
+        float x = col * pieceWorldWidth;
+        float y = row * pieceWorldHeight;
+        Vector3 position = new Vector3(x, y, 0f);
+        GameObject pieceObject = Instantiate(piecePrefab, position, Quaternion.identity);
+
+        Sprite pieceSprite = Sprite.Create(
+            puzzleImage,
+            new Rect(col * pieceWidth, row * pieceHeight, pieceWidth, pieceHeight),
+            new Vector2(0.5f, 0.5f),
+            pieceWidth
+        );
+        pieceObject.GetComponent<SpriteRenderer>().sprite = pieceSprite;
+        pieceObject.GetComponent<BoxCollider2D>().size = pieceSprite.bounds.size;
+        GameObject ghost = new GameObject("Ghost");
+        ghost.transform.position = position;
+        SpriteRenderer ghostRenderer = ghost.AddComponent<SpriteRenderer>();
+        ghostRenderer.sprite = pieceSprite;
+        ghostRenderer.color = new Color(1f, 1f, 1f, 0.25f);
+        ghostRenderer.sortingOrder = -1;
+        PuzzlePiece piece = new PuzzlePiece(row, col);
+        pieces.Add(piece);
+        pieceObject.GetComponent<PieceInput>().piece = piece;
+        pieceObject.GetComponent<PieceInput>().homePosition = position;
+        pieceObject.GetComponent<PieceInput>().setup = this;
+        pieceObject.transform.position = new Vector3(Random.Range(-3f, 6f), Random.Range(-2.4f, 6.5f), 0f);
+        Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
+        Debug.Log($"Pieces at row {row}, column {col}");
+    }   
     private void BuildPuzzle(string header)
     {
 
@@ -95,34 +125,7 @@ public class PuzzleSetup : MonoBehaviour
         {
             for (int col = 0; col < columns; col++)
             {
-                float x = col * pieceWorldWidth;
-                float y = row * pieceWorldHeight;
-                Vector3 position = new Vector3(x, y, 0f);
-                GameObject pieceObject = Instantiate(piecePrefab, position, Quaternion.identity);
-                
-                Sprite pieceSprite = Sprite.Create(
-                puzzleImage,
-                new Rect(col * pieceWidth, row * pieceHeight, pieceWidth, pieceHeight),
-                new Vector2(0.5f, 0.5f),
-                pieceWidth
-
-        );
-                pieceObject.GetComponent<SpriteRenderer>().sprite = pieceSprite;
-                pieceObject.GetComponent<BoxCollider2D>().size = pieceSprite.bounds.size;
-                GameObject ghost = new GameObject("Ghost");
-                ghost.transform.position = position;
-                SpriteRenderer ghostRenderer = ghost.AddComponent<SpriteRenderer>();
-                ghostRenderer.sprite = pieceSprite;
-                ghostRenderer.color = new Color(1f, 1f, 1f, 0.25f);
-                ghostRenderer.sortingOrder = -1;
-                PuzzlePiece piece = new PuzzlePiece(row, col);
-                pieces.Add(piece);
-                pieceObject.GetComponent<PieceInput>().piece = piece;
-                pieceObject.GetComponent<PieceInput>().homePosition = position;
-                pieceObject.GetComponent<PieceInput>().setup = this;
-                pieceObject.transform.position = new Vector3(Random.Range(-3f, 6f), Random.Range(-2.4f, 6.5f), 0f);
-                Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
-                Debug.Log($"Pieces at row {row}, column {col}");
+                CreatePiece(row, col);
             }
         }
         Debug.Log($"Pieces in the list: {pieces.Count}");
