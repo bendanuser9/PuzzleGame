@@ -83,12 +83,7 @@ public class PuzzleSetup : MonoBehaviour
         );
         pieceObject.GetComponent<SpriteRenderer>().sprite = pieceSprite;
         pieceObject.GetComponent<BoxCollider2D>().size = pieceSprite.bounds.size;
-        GameObject ghost = new GameObject("Ghost");
-        ghost.transform.position = position;
-        SpriteRenderer ghostRenderer = ghost.AddComponent<SpriteRenderer>();
-        ghostRenderer.sprite = pieceSprite;
-        ghostRenderer.color = new Color(1f, 1f, 1f, 0.25f);
-        ghostRenderer.sortingOrder = -1;
+        CreateGhost(position, pieceSprite);
         PuzzlePiece piece = new PuzzlePiece(row, col);
         pieces.Add(piece);
         pieceObject.GetComponent<PieceInput>().piece = piece;
@@ -98,6 +93,15 @@ public class PuzzleSetup : MonoBehaviour
         Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
         Debug.Log($"Pieces at row {row}, column {col}");
     }   
+    private void CreateGhost(Vector3 position, Sprite sprite)
+    {
+        GameObject ghost = new GameObject("Ghost");
+        ghost.transform.position = position;
+        SpriteRenderer ghostRenderer = ghost.AddComponent<SpriteRenderer>();
+        ghostRenderer.sprite = sprite;
+        ghostRenderer.color = new Color(1f, 1f, 1f, 0.25f);
+        ghostRenderer.sortingOrder = -1;
+    }
     private void BuildPuzzle(string header)
     {
 
