@@ -90,9 +90,7 @@ public class PuzzleSetup : MonoBehaviour
         pieceObject.GetComponent<PieceInput>().homePosition = position;
         pieceObject.GetComponent<PieceInput>().setup = this;
         pieceObject.transform.position = new Vector3(Random.Range(-3f, 6f), Random.Range(-2.4f, 6.5f), 0f);
-        Debug.Log($"Piece data - row {piece.row}, col {piece.col}, placed: {piece.isPlaced}");
-        Debug.Log($"Pieces at row {row}, column {col}");
-    }   
+    }
     private void CreateGhost(Vector3 position, Sprite sprite)
     {
         GameObject ghost = new GameObject("Ghost");
@@ -133,9 +131,5 @@ public class PuzzleSetup : MonoBehaviour
             }
         }
         Debug.Log($"Pieces in the list: {pieces.Count}");
-        foreach (PuzzlePiece p in pieces)
-        {
-            Debug.Log($"Pieces row {p.row}, col {p.col}, placed: {p.isPlaced}");
-        }
     }
 }
