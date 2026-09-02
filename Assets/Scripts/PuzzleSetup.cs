@@ -115,6 +115,17 @@ public class PuzzleSetup : MonoBehaviour
 
         Debug.Log($"Board is {boardWidth} x {boardHeight}, centered on ({centerX}, {centerY})");
         Debug.Log($"Edges: left {left}, right {right}, bottom {bottom}, top {top}");
+
+        float thickness = pieceWorldWidth * 0.15f;
+        Sprite barSprite = MakeSolidSprite();
+
+        CreateBorderBar(
+            "Border Bottom",
+            new Vector3(centerX, bottom - thickness / 2f, 0f),
+            boardWidth + thickness * 2f,
+            thickness,
+            barSprite
+        );
     }
     private void BuildPuzzle(string header)
     {
@@ -148,5 +159,23 @@ public class PuzzleSetup : MonoBehaviour
         }
         Debug.Log($"Pieces in the list: {pieces.Count}");
         CreateBorder();
+    }
+    private Sprite MakeSolidSprite()
+    {
+        Texture2D texture = new Texture2D(1, 1);
+        texture.SetPixel(0, 0, Color.white);
+        texture.Apply();
+        return Sprite.Create(texture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
+    }
+
+    private void CreateBorderBar(string barName, Vector3 center, float width, float height, Sprite sprite)
+    {
+        GameObject bar = new GameObject(barName);
+        bar.transform.position = center;
+        bar.transform.localScale = new Vector3(width, height, 1f);
+        SpriteRenderer barRenderer = bar.AddComponent<SpriteRenderer>();
+        barRenderer.sprite = sprite;
+        barRenderer.color = new Color(0.35f, 0.22f, 0.12f);
+        barRenderer.sortingOrder = -2;
     }
 }
