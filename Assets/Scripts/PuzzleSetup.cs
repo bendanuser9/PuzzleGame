@@ -126,6 +126,29 @@ public class PuzzleSetup : MonoBehaviour
             thickness,
             barSprite
         );
+        CreateBorderBar(
+            "Border Top",
+            new Vector3(centerX, top + thickness / 2f, 0f),
+            boardWidth + thickness * 2f,
+            thickness,
+            barSprite
+        );
+
+        CreateBorderBar(
+            "Border Left",
+            new Vector3(left - thickness / 2f, centerY, 0f),
+            thickness,
+            boardHeight,
+            barSprite
+        );
+
+        CreateBorderBar(
+            "Border Right",
+            new Vector3(right + thickness / 2f, centerY, 0f),
+            thickness,
+            boardHeight,
+            barSprite
+        );
     }
     private void BuildPuzzle(string header)
     {
