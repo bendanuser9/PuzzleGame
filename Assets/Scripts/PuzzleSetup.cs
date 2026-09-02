@@ -100,6 +100,22 @@ public class PuzzleSetup : MonoBehaviour
         ghostRenderer.color = new Color(1f, 1f, 1f, 0.25f);
         ghostRenderer.sortingOrder = -1;
     }
+
+    private void CreateBorder()
+    {
+        float boardWidth = columns * pieceWorldWidth;
+        float boardHeight = rows * pieceWorldHeight;
+        float centerX = (columns - 1) * pieceWorldWidth / 2f;
+        float centerY = (rows - 1) * pieceWorldHeight / 2f;
+
+        float left = centerX - boardWidth / 2f;
+        float right = centerX + boardWidth / 2f;
+        float bottom = centerY - boardHeight / 2f;
+        float top = centerY + boardHeight / 2f;
+
+        Debug.Log($"Board is {boardWidth} x {boardHeight}, centered on ({centerX}, {centerY})");
+        Debug.Log($"Edges: left {left}, right {right}, bottom {bottom}, top {top}");
+    }
     private void BuildPuzzle(string header)
     {
 
@@ -131,5 +147,6 @@ public class PuzzleSetup : MonoBehaviour
             }
         }
         Debug.Log($"Pieces in the list: {pieces.Count}");
+        CreateBorder();
     }
 }
