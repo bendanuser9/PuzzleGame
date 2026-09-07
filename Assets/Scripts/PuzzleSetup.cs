@@ -163,6 +163,27 @@ public class PuzzleSetup : MonoBehaviour
             barSprite
         );
     }
+
+    private void PositionCamera()
+    {
+        float boardWidth = columns * pieceWorldWidth;
+        float boardHeight = rows * pieceWorldHeight;
+        float centerX = (columns - 1) * pieceWorldWidth / 2f;
+        float centerY = (rows - 1) * pieceWorldHeight / 2f;
+
+        Camera cam = Camera.main;
+        cam.transform.position = new Vector3(centerX, centerY, -10f);
+
+        float padding = 1.3f;
+        float halfHeightNeeded = boardHeight / 2f * padding;
+        float halfWidthNeeded = boardWidth / 2f * padding / cam.aspect;
+
+        cam.orthographicSize = Mathf.Max(halfHeightNeeded, halfWidthNeeded);
+
+        Debug.Log($"Camera moved to ({centerX}, {centerY}), size {cam.orthographicSize}");
+
+    }
+
     private void BuildPuzzle(string header)
     {
 
@@ -195,6 +216,7 @@ public class PuzzleSetup : MonoBehaviour
         }
         Debug.Log($"Pieces in the list: {pieces.Count}");
         CreateBorder();
+        PositionCamera();
     }
     private Sprite MakeSolidSprite()
     {
