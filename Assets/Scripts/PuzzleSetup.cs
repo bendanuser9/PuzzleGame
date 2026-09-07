@@ -43,19 +43,32 @@ public class PuzzleSetup : MonoBehaviour
         winScreen.SetActive(true);
     }
 
-    private void ChooseGrid()
+    private void ChooseGrid(int targetPieces)
     {
+        int scale = Mathf.RoundToInt(Mathf.Sqrt(targetPieces / 6f));
+
+        if (scale < 1)
+        {
+            scale = 1;
+        }
+
+        int longSide = 3 * scale;
+        int shortSide = 2 * scale;
+
         if (puzzleImage.height > puzzleImage.width)
         {
-            rows = 6;
-            columns = 4;
+            rows = longSide;
+            columns = shortSide;
         }
         else
         {
-            rows = 4;
-            columns = 6;
+            rows = shortSide;
+            columns = longSide;
         }
+
+        Debug.Log($"Target {targetPieces} -> scale {scale} -> {rows} x {columns} = {rows * columns} pieces");
     }
+
 
     private void MeasurePieces()
     {
@@ -153,7 +166,7 @@ public class PuzzleSetup : MonoBehaviour
     private void BuildPuzzle(string header)
     {
 
-        ChooseGrid();
+        ChooseGrid(96);
         MeasurePieces();
         Debug.Log(header);
         Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns}");
