@@ -10,18 +10,18 @@ public class MainMenuController : MonoBehaviour
     // without editing code -- while keeping it private, so no other script can touch it.
     [SerializeField] private string singleplayerSceneName = "Game";
 
-    // Called by the Singleplayer button's OnClick event.
+    // Called by the Easy, Medium and Hard buttons -- all three share this one method.
     // It must be public, or Unity's Inspector cannot see it.
-    public void OnSingleplayerClicked()
-    {
-        Debug.Log("Singleplayer clicked. Loading scene: " + singleplayerSceneName);
-        SceneManager.LoadScene(singleplayerSceneName);
-    }
-
+    //
+    // The piece count arrives as a parameter because Unity's OnClick can pass a
+    // number typed into the Inspector: Easy 24, Medium 96, Hard 216. That is why
+    // there is one method here and not three near-identical ones.
     public void OnDifficultyClicked(int targetPieces)
     {
+        // Left side is the shared shelf every scene can reach.
+        // Right side is the number this particular button just handed us.
         GameSettings.targetPieces = targetPieces;
-        Debug.Log("Difficulty chosen: "  + targetPieces + " pieces: loading screen: " + singleplayerSceneName);
+        Debug.Log("Difficulty chosen: " + targetPieces + " pieces. Loading scene: " + singleplayerSceneName);
         SceneManager.LoadScene(singleplayerSceneName);
     }
 
