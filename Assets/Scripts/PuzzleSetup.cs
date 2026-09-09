@@ -102,7 +102,20 @@ public class PuzzleSetup : MonoBehaviour
         pieceObject.GetComponent<PieceInput>().piece = piece;
         pieceObject.GetComponent<PieceInput>().homePosition = position;
         pieceObject.GetComponent<PieceInput>().setup = this;
-        pieceObject.transform.position = new Vector3(Random.Range(-3f, 6f), Random.Range(-2.4f, 6.5f), 0f);
+        pieceObject.transform.position = ScatterPosition();
+    }
+
+    private Vector3 ScatterPosition()
+    {
+        Camera cam = Camera.main;
+
+        float halfWidth = cam.orthographicSize * cam.aspect - pieceWorldWidth / 2f;
+        float halfHeight = cam.orthographicSize - pieceWorldHeight / 2f;
+
+        float x = cam.transform.position.x + Random.Range(-halfWidth, halfWidth);
+        float y = cam.transform.position.y + Random.Range(-halfHeight, halfHeight);
+
+        return new Vector3(x, y, 0f);        
     }
     private void CreateGhost(Vector3 position, Sprite sprite)
     {
@@ -189,6 +202,7 @@ public class PuzzleSetup : MonoBehaviour
 
         ChooseGrid(96);
         MeasurePieces();
+        PositionCamera();
         Debug.Log(header);
         Debug.Log($"Puzzle:  {puzzleName} | {rows} x {columns}");
         Debug.Log($"That's {rows * columns} pieces total.");
@@ -216,7 +230,6 @@ public class PuzzleSetup : MonoBehaviour
         }
         Debug.Log($"Pieces in the list: {pieces.Count}");
         CreateBorder();
-        PositionCamera();
     }
     private Sprite MakeSolidSprite()
     {
