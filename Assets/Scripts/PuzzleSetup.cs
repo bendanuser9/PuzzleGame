@@ -200,7 +200,7 @@ public class PuzzleSetup : MonoBehaviour
     private void BuildPuzzle(string header)
     {
 
-        ChooseGrid(96);
+        ChooseGrid(GameSettings.targetPieces);
         MeasurePieces();
         PositionCamera();
         Debug.Log(header);

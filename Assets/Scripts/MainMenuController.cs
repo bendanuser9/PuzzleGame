@@ -18,6 +18,13 @@ public class MainMenuController : MonoBehaviour
         SceneManager.LoadScene(singleplayerSceneName);
     }
 
+    public void OnDifficultyClicked(int targetPieces)
+    {
+        GameSettings.targetPieces = targetPieces;
+        Debug.Log("Difficulty chosen: "  + targetPieces + " pieces: loading screen: " + singleplayerSceneName);
+        SceneManager.LoadScene(singleplayerSceneName);
+    }
+
     // Multiplayer is deliberately not built yet -- see IDEAS.md #1.
     public void OnMultiplayerClicked()
     {
