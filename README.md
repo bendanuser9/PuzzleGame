@@ -2,9 +2,7 @@
 
 A 2D jigsaw puzzle game for Windows, made in Unity with C#.
 
-<!-- Screenshot: save an image as docs/screenshot.png, then replace the line below with:
-![A puzzle in progress](docs/screenshot.png) -->
-*Screenshot to be added.*
+![A 96-piece puzzle in progress](docs/screenshot.png)
 
 ## What it does
 
